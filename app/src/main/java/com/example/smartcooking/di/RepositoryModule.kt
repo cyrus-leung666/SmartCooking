@@ -1,12 +1,16 @@
 package com.example.smartcooking.di
 
-import com.example.smartcooking.data.ai.LocalRuleBasedAiAssistant
+import com.example.smartcooking.data.ai.FallbackAiRecipeAssistant
+import com.example.smartcooking.data.ai.remote.OpenAiCompatibleClient
 import com.example.smartcooking.data.local.db.seed.DatabaseSeeder
 import com.example.smartcooking.data.mealplan.LocalRuleBasedMealPlanGenerator
+import com.example.smartcooking.data.repository.LlmSettingsRepositoryImpl
 import com.example.smartcooking.data.repository.RecipeRepositoryImpl
 import com.example.smartcooking.data.repository.UserRepositoryImpl
 import com.example.smartcooking.domain.ai.AiRecipeAssistant
+import com.example.smartcooking.domain.ai.LlmChatClient
 import com.example.smartcooking.domain.mealplan.MealPlanGenerator
+import com.example.smartcooking.domain.repository.LlmSettingsRepository
 import com.example.smartcooking.domain.repository.RecipeRepository
 import com.example.smartcooking.domain.repository.UserRepository
 import com.example.smartcooking.domain.seed.SeedStatus
@@ -30,9 +34,18 @@ abstract class RepositoryModule {
     @Singleton
     abstract fun bindRecipeRepository(impl: RecipeRepositoryImpl): RecipeRepository
 
+    // 优先远程大模型（用户自配 API Key），未配置或失败时回退本地规则
     @Binds
     @Singleton
-    abstract fun bindAiRecipeAssistant(impl: LocalRuleBasedAiAssistant): AiRecipeAssistant
+    abstract fun bindAiRecipeAssistant(impl: FallbackAiRecipeAssistant): AiRecipeAssistant
+
+    @Binds
+    @Singleton
+    abstract fun bindLlmSettingsRepository(impl: LlmSettingsRepositoryImpl): LlmSettingsRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindLlmChatClient(impl: OpenAiCompatibleClient): LlmChatClient
 
     @Binds
     @Singleton

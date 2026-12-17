@@ -3,38 +3,47 @@ package com.example.smartcooking.ui.theme
 import androidx.compose.ui.graphics.Color
 
 // ---------------------------------------------------------------------------
-// SmartCooking design tokens — "Fresh Energy" (元气餐桌)
+// SmartCooking design tokens — "餐桌手账" (Kitchen Ledger)
 //
-// The palette is grounded in fresh produce rather than the generic
-// "green + white" health look: kiwi / leaf greens for the brand, mango
-// orange for energy, berry red for alerts, and green-tinted neutrals so
-// surfaces never read as dead white or pure black.
-//
-// For the full rationale and the semantic mapping, see DESIGN.md at the
-// project root.
+// The visual language follows the STAY / hotel-go editorial direction:
+// warm uncoated paper, warm-white panels, deep forest-green ink, hairline
+// rules instead of shadows, and serif display type borrowed from cookbooks.
+// Colour is rationed: paper, ink and one forest green, plus a warm terracotta
+// reserved for errors.
 // ---------------------------------------------------------------------------
 
-// --- Brand accents ---
-val KiwiGreen = Color(0xFF2BA24A)   // vivid brand green — hero / energy surfaces
-val Mango = Color(0xFFFF8A3C)       // energy accent
-val Berry = Color(0xFFE94F6C)       // alert / highlight accent
+// --- Paper & ink (light) ---
+val Paper = Color(0xFFF2EDE2)           // app background — warm uncoated paper
+val PaperDeep = Color(0xFFE9E3D5)       // pressed / inset paper
+val PaperWhite = Color(0xFFFFFDF7)      // cards, panels, inputs
+val Ink = Color(0xFF1E1D1A)             // primary text — warm near-black
+val InkSoft = Color(0xFF6B665A)         // secondary text
+val InkFaint = Color(0xFF9A9486)        // captions, placeholders, index numbers
+val Rule = Color(0xFFDED6C5)            // hairline borders & dividers
+val RuleSoft = Color(0xFFE9E3D6)        // lighter inner dividers
 
-// --- Light palette ---
-val DeepGreen = Color(0xFF1F7A3D)   // legible primary (body text on white)
-val MintWhite = Color(0xFFF6FBF7)   // background
-val InkGreen = Color(0xFF1C2A21)    // main text
-val InkSoft = Color(0xFF52655A)     // secondary text
-val MintTint = Color(0xFFC9F0D6)    // primary container
-val Tangerine = Color(0xFFD96A1F)   // legible secondary (deeper than Mango)
-val CreamPeach = Color(0xFFFFE3CC)  // secondary container
-val BerryDeep = Color(0xFFC22E4F)   // legible tertiary (deeper than Berry)
-val Blush = Color(0xFFFFD7E0)       // tertiary container
-val FieldTint = Color(0xFFEAF3EC)   // surface variant
-val OutlineSoft = Color(0xFFC7D5CA) // outline
-val OutlineFaint = Color(0xFFDFEAE2)// outline variant
+// --- Forest green (light) ---
+val Forest = Color(0xFF1D4B3E)          // primary
+val ForestSoft = Color(0xFF2F594C)      // pressed / secondary green
+val ForestTint = Color(0xFFE3EBE5)      // pale green wash (selected tags, notes)
+val Ochre = Color(0xFF9A6B2F)           // rationed warm accent
+val Terracotta = Color(0xFFA4452F)      // errors / destructive
 
-// --- Dark palette ---
-val Mint = Color(0xFF57C97B)        // primary (brightened for dark surfaces)
-val ForestBlack = Color(0xFF101B14) // background
-val ForestSurface = Color(0xFF17241B) // surface
-val EnergySurfaceDark = Color(0xFF1E7A37) // hero / energy figure fill (dark)
+// --- Night ink (dark) ---
+val Night = Color(0xFF121512)           // background
+val NightSurface = Color(0xFF1A1F1B)    // cards, panels, inputs
+val NightSurfaceDeep = Color(0xFF232A24)
+val NightInk = Color(0xFFEDE8DB)        // primary text
+val NightInkSoft = Color(0xFFA7A497)    // secondary text
+val NightInkFaint = Color(0xFF77746A)
+val NightRule = Color(0xFF343B35)
+val NightRuleSoft = Color(0xFF272D28)
+val NightForest = Color(0xFF8FC4AF)     // primary on dark surfaces
+val NightForestOn = Color(0xFF10241D)   // text on NightForest
+val NightForestBlock = Color(0xFF1F4A3E) // deep-green figure block fill (dark)
+val NightForestTint = Color(0xFF22352E)
+val NightTerracotta = Color(0xFFE08A73)
+val NightOchre = Color(0xFFD2A764)
+
+// Text colour that stays constant on the deep-green hero blocks in both themes.
+val OnForestBlock = Color(0xFFF7F3E9)

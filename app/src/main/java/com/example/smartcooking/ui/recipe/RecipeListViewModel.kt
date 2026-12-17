@@ -3,6 +3,7 @@ package com.example.smartcooking.ui.recipe
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.smartcooking.domain.model.RecipeSummary
+import com.example.smartcooking.domain.usecase.GetLlmSettingsUseCase
 import com.example.smartcooking.domain.usecase.GetRecommendedRecipesUseCase
 import com.example.smartcooking.domain.usecase.GetUserProfileUseCase
 import com.example.smartcooking.domain.usecase.ObserveSeedCompletionUseCase
@@ -27,7 +28,8 @@ data class RecipeListUiState(
     val recommended: List<RecipeSummary> = emptyList(),
     val loading: Boolean = true,
     val refreshing: Boolean = false,
-    val error: String? = null
+    val error: String? = null,
+    val aiEnabled: Boolean = false
 )
 
 @HiltViewModel
@@ -35,13 +37,15 @@ class RecipeListViewModel @Inject constructor(
     private val searchRecipesUseCase: SearchRecipesUseCase,
     private val getRecommendedRecipesUseCase: GetRecommendedRecipesUseCase,
     private val observeSeedCompletionUseCase: ObserveSeedCompletionUseCase,
-    getUserProfileUseCase: GetUserProfileUseCase
+    getUserProfileUseCase: GetUserProfileUseCase,
+    getLlmSettingsUseCase: GetLlmSettingsUseCase
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(RecipeListUiState())
     val uiState: StateFlow<RecipeListUiState> = _uiState.asStateFlow()
 
     private var filterJob: Job? = null
+    private var llmSettingsLoaded = false
 
     init {
         refresh()
@@ -57,6 +61,16 @@ class RecipeListViewModel @Inject constructor(
                 .distinctUntilChanged()
                 .collect { profile ->
                     if (profile != null) refreshRecommendations()
+                }
+        }
+        // 大模型配置联动:保存/清除 API Key 或切换模型后自动重算推荐,并更新推荐区来源文案
+        viewModelScope.launch {
+            getLlmSettingsUseCase()
+                .distinctUntilChanged()
+                .collect { settings ->
+                    _uiState.update { it.copy(aiEnabled = settings.isConfigured) }
+                    if (llmSettingsLoaded) refreshRecommendations()
+                    llmSettingsLoaded = true
                 }
         }
     }
@@ -78,16 +92,24 @@ class RecipeListViewModel @Inject constructor(
             if (asRefresh) _uiState.update { it.copy(refreshing = true) }
             try {
                 val state = _uiState.value
-                val recommended = loadRecommendations(state)
-                if (recommendationsOnly) {
-                    _uiState.update { it.copy(recommended = recommended, error = null) }
-                } else {
+                if (!recommendationsOnly) {
+                    // 先展示菜谱列表，再异步等待推荐：接入大模型后推荐可能耗时数秒，不应阻塞列表显示
                     val recipes = searchRecipesUseCase(state.query, state.difficulty, state.maxTimeMinutes)
                     _uiState.update {
                         it.copy(
                             recipes = recipes,
-                            recommended = recommended,
                             loading = false,
+                            error = null
+                        )
+                    }
+                }
+                val recommended = loadRecommendations(_uiState.value)
+                if (recommendationsOnly) {
+                    _uiState.update { it.copy(recommended = recommended, error = null) }
+                } else {
+                    _uiState.update {
+                        it.copy(
+                            recommended = recommended,
                             refreshing = false,
                             error = null
                         )

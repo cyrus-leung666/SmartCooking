@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  默认只允许 HTTPS；仅为本机地址放开明文 HTTP，方便接入本机 Ollama / LM Studio：
+  - 10.0.2.2 是 Android 模拟器访问宿主机（电脑）的固定地址
+  - 真机可用 adb reverse tcp:11434 tcp:11434 后访问 127.0.0.1
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">10.0.2.2</domain>
+    </domain-config>
+</network-security-config>

@@ -9,78 +9,78 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
-// Extra brand surface for the "energy figure" hero cards (BMI / calories).
-// White text reads well on both values.
-val LocalEnergySurface = staticCompositionLocalOf { KiwiGreen }
+// Deep-green surface for the editorial "figure" blocks (BMI, daily target,
+// total calories, daily plan). Cream text reads on it in both themes.
+val LocalEnergySurface = staticCompositionLocalOf { Forest }
 
 private val LightColorScheme = lightColorScheme(
-    primary = DeepGreen,
-    onPrimary = Color.White,
-    primaryContainer = MintTint,
-    onPrimaryContainer = Color(0xFF06290F),
-    secondary = Tangerine,
-    onSecondary = Color.White,
-    secondaryContainer = CreamPeach,
-    onSecondaryContainer = Color(0xFF5C2E00),
-    tertiary = BerryDeep,
-    onTertiary = Color.White,
-    tertiaryContainer = Blush,
-    onTertiaryContainer = Color(0xFF5C0F22),
-    error = Color(0xFFBA1A1A),
-    onError = Color.White,
-    errorContainer = Color(0xFFFFDAD6),
-    onErrorContainer = Color(0xFF410002),
-    background = MintWhite,
-    onBackground = InkGreen,
-    surface = Color.White,
-    onSurface = InkGreen,
-    surfaceVariant = FieldTint,
+    primary = Forest,
+    onPrimary = PaperWhite,
+    primaryContainer = ForestTint,
+    onPrimaryContainer = Forest,
+    secondary = Ochre,
+    onSecondary = PaperWhite,
+    secondaryContainer = Color(0xFFF1E6D2),
+    onSecondaryContainer = Color(0xFF5C3F17),
+    tertiary = ForestSoft,
+    onTertiary = PaperWhite,
+    tertiaryContainer = ForestTint,
+    onTertiaryContainer = Forest,
+    error = Terracotta,
+    onError = PaperWhite,
+    errorContainer = Color(0xFFF5DDD6),
+    onErrorContainer = Color(0xFF6E2819),
+    background = Paper,
+    onBackground = Ink,
+    surface = PaperWhite,
+    onSurface = Ink,
+    surfaceVariant = Color(0xFFF6F2E9),
     onSurfaceVariant = InkSoft,
-    outline = OutlineSoft,
-    outlineVariant = OutlineFaint,
-    surfaceContainerLowest = Color.White,
-    surfaceContainerLow = Color(0xFFF2F8F3),
-    surfaceContainer = Color(0xFFEDF3EE),
-    surfaceContainerHigh = Color(0xFFE7EEE9),
-    surfaceContainerHighest = Color(0xFFE1E9E3),
-    inverseSurface = Color(0xFF2C3A30),
-    inverseOnSurface = Color(0xFFEEF6EF),
-    inversePrimary = Mint
+    outline = Color(0xFFB8AF9B),
+    outlineVariant = Rule,
+    surfaceContainerLowest = PaperWhite,
+    surfaceContainerLow = Color(0xFFF8F4EA),
+    surfaceContainer = Paper,
+    surfaceContainerHigh = Color(0xFFEAE4D6),
+    surfaceContainerHighest = Color(0xFFE4DDCC),
+    inverseSurface = Ink,
+    inverseOnSurface = Paper,
+    inversePrimary = NightForest
 )
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Mint,
-    onPrimary = Color(0xFF06290F),
-    primaryContainer = Color(0xFF1E7A37),
-    onPrimaryContainer = Color(0xFFF0FBF3), // near-white mint: AA contrast on primaryContainer
-    secondary = Color(0xFFFFB267),
-    onSecondary = Color(0xFF3A1E00),
-    secondaryContainer = Color(0xFF6A3A00),
-    onSecondaryContainer = CreamPeach,
-    tertiary = Color(0xFFFF8BA0),
-    onTertiary = Color(0xFF4E0719),
-    tertiaryContainer = Color(0xFF7A1F34),
-    onTertiaryContainer = Blush,
-    error = Color(0xFFFFB4AB),
-    onError = Color(0xFF690005),
-    errorContainer = Color(0xFF93000A),
-    onErrorContainer = Color(0xFFFFDAD6),
-    background = ForestBlack,
-    onBackground = Color(0xFFEDF6EF),
-    surface = ForestSurface,
-    onSurface = Color(0xFFEDF6EF),
-    surfaceVariant = Color(0xFF23332A),
-    onSurfaceVariant = Color(0xFFA9BDAF),
-    outline = Color(0xFF3D4A41),
-    outlineVariant = Color(0xFF2A3A30),
-    surfaceContainerLowest = Color(0xFF0B1510),
-    surfaceContainerLow = Color(0xFF131F17),
-    surfaceContainer = Color(0xFF17241B),
-    surfaceContainerHigh = Color(0xFF1B2A1F),
-    surfaceContainerHighest = Color(0xFF1F3024),
-    inverseSurface = Color(0xFFEDF6EF),
-    inverseOnSurface = Color(0xFF2C3A30),
-    inversePrimary = DeepGreen
+    primary = NightForest,
+    onPrimary = NightForestOn,
+    primaryContainer = NightForestTint,
+    onPrimaryContainer = NightForest,
+    secondary = NightOchre,
+    onSecondary = Color(0xFF2B1D09),
+    secondaryContainer = Color(0xFF3B2E1A),
+    onSecondaryContainer = Color(0xFFE8C997),
+    tertiary = Color(0xFFA9C2B8),
+    onTertiary = Color(0xFF12231D),
+    tertiaryContainer = Color(0xFF263A33),
+    onTertiaryContainer = Color(0xFFC6DDD4),
+    error = NightTerracotta,
+    onError = Color(0xFF3A1208),
+    errorContainer = Color(0xFF4A2118),
+    onErrorContainer = Color(0xFFF5C7B9),
+    background = Night,
+    onBackground = NightInk,
+    surface = NightSurface,
+    onSurface = NightInk,
+    surfaceVariant = NightSurfaceDeep,
+    onSurfaceVariant = NightInkSoft,
+    outline = Color(0xFF4C564D),
+    outlineVariant = NightRule,
+    surfaceContainerLowest = Color(0xFF0C0F0C),
+    surfaceContainerLow = Color(0xFF161B17),
+    surfaceContainer = NightSurface,
+    surfaceContainerHigh = NightSurfaceDeep,
+    surfaceContainerHighest = Color(0xFF2B332C),
+    inverseSurface = NightInk,
+    inverseOnSurface = Night,
+    inversePrimary = Forest
 )
 
 @Composable
@@ -89,7 +89,7 @@ fun SmartCookingTheme(
     content: @Composable () -> Unit
 ) {
     CompositionLocalProvider(
-        LocalEnergySurface provides if (darkTheme) EnergySurfaceDark else KiwiGreen
+        LocalEnergySurface provides if (darkTheme) NightForestBlock else Forest
     ) {
         MaterialTheme(
             colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme,

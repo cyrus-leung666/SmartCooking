@@ -1,10 +1,14 @@
 package com.example.smartcooking.ui.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -14,12 +18,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.smartcooking.ui.theme.LedgerType
 import com.example.smartcooking.ui.theme.LocalEnergySurface
+import com.example.smartcooking.ui.theme.OnForestBlock
 
 /**
- * The "energy figure" hero card — the signature element of the Fresh Energy
- * design language. Used anywhere the app surfaces a key number (BMI, daily
- * calorie target, total calories).
+ * Deep-green "figure block" — the signature statement of the Kitchen Ledger
+ * language (reference: STAY's 总建议 block). Carries the key number of a
+ * screen: BMI, daily calorie target, total calories or the day's meal plan.
  */
 @Composable
 fun EnergyCard(
@@ -28,50 +35,62 @@ fun EnergyCard(
     unit: String,
     modifier: Modifier = Modifier,
     chip: String? = null,
-    stats: List<Pair<String, String>> = emptyList()
+    stats: List<Pair<String, String>> = emptyList(),
+    trailing: (@Composable () -> Unit)? = null
 ) {
     Surface(
         color = LocalEnergySurface.current,
         shape = MaterialTheme.shapes.large,
         modifier = modifier.fillMaxWidth()
     ) {
-        Column(Modifier.padding(16.dp)) {
-            Text(
-                label,
-                style = MaterialTheme.typography.labelMedium,
-                color = Color.White.copy(alpha = 0.85f)
-            )
+        Column(Modifier.padding(horizontal = 18.dp, vertical = 18.dp)) {
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    label,
+                    style = LedgerType.Caption,
+                    color = OnForestBlock.copy(alpha = 0.72f),
+                    modifier = Modifier.weight(1f)
+                )
+                if (trailing != null) trailing()
+            }
+            Spacer(Modifier.height(10.dp))
             Row(verticalAlignment = Alignment.Bottom) {
                 Text(
                     value,
-                    style = MaterialTheme.typography.displayLarge,
-                    color = Color.White
+                    style = LedgerType.Figure,
+                    color = OnForestBlock
                 )
                 Text(
                     unit,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = Color.White.copy(alpha = 0.9f),
-                    modifier = Modifier.padding(start = 6.dp, bottom = 8.dp)
+                    style = MaterialTheme.typography.titleMedium.copy(letterSpacing = 0.5.sp),
+                    color = OnForestBlock.copy(alpha = 0.82f),
+                    modifier = Modifier.padding(start = 8.dp, bottom = 9.dp)
                 )
             }
             if (chip != null) {
+                Spacer(Modifier.height(10.dp))
                 Surface(
-                    color = Color.White.copy(alpha = 0.22f),
-                    shape = MaterialTheme.shapes.extraSmall,
-                    modifier = Modifier.padding(top = 4.dp)
+                    color = Color.Transparent,
+                    shape = RoundedCornerShape(2.dp),
+                    border = BorderStroke(1.dp, OnForestBlock.copy(alpha = 0.42f))
                 ) {
                     Text(
                         chip,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = Color.White,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                        style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.4.sp),
+                        color = OnForestBlock,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                     )
                 }
             }
             if (stats.isNotEmpty()) {
                 HorizontalDivider(
-                    color = Color.White.copy(alpha = 0.25f),
-                    modifier = Modifier.padding(vertical = 12.dp)
+                    color = OnForestBlock.copy(alpha = 0.22f),
+                    thickness = 1.dp,
+                    modifier = Modifier.padding(vertical = 14.dp)
                 )
                 Row(
                     Modifier.fillMaxWidth(),
@@ -81,13 +100,14 @@ fun EnergyCard(
                         Column {
                             Text(
                                 key,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = Color.White.copy(alpha = 0.85f)
+                                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.6.sp),
+                                color = OnForestBlock.copy(alpha = 0.68f)
                             )
+                            Spacer(Modifier.height(3.dp))
                             Text(
                                 statValue,
                                 style = MaterialTheme.typography.titleMedium,
-                                color = Color.White
+                                color = OnForestBlock
                             )
                         }
                     }

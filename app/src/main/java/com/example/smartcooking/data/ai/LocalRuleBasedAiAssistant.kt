@@ -8,7 +8,8 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.random.Random
 
-// AI 留桩:基于单餐预算(目标热量÷3)的本地规则推荐,后续可替换为 DeepSeek/OpenAI 远程实现。
+// 本地规则推荐:基于单餐预算(目标热量÷3)挑选菜谱;未配置大模型或远程调用失败时
+// 由 FallbackAiRecipeAssistant 回退到这里,保证离线可用。
 // 推荐随机化:窗口候选不足时逐步放宽(±30% 起、每档 +10%,直到候选 ≥3 道或已包含全部菜谱),
 // 优先排除当前已显示(exclude),再洗牌随机取 2 道
 @Singleton
