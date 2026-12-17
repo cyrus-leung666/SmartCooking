@@ -7,6 +7,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,7 +17,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,6 +25,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -51,8 +53,8 @@ class SplashActivity : ComponentActivity() {
 }
 
 /**
- * Editorial splash: warm paper, a forest-green "食" seal, a serif wordmark
- * closed by a short rule, and the strapline. Mirrors BrandBar on the pages.
+ * Editorial splash: warm paper, the app's apple-scale logo mark, a serif
+ * wordmark closed by a short rule, and the strapline.
  */
 @Composable
 private fun SplashScreen() {
@@ -71,19 +73,13 @@ private fun SplashScreen() {
             modifier = Modifier.alpha(alpha.value),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Box(
-                Modifier
-                    .size(56.dp)
-                    .background(colors.primary, RoundedCornerShape(3.dp)),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    "食",
-                    style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
-                    color = colors.onPrimary
-                )
-            }
-            Spacer(Modifier.height(22.dp))
+            Image(
+                painter = painterResource(R.drawable.logo_mark),
+                contentDescription = null,
+                modifier = Modifier.size(width = 76.dp, height = 93.dp),
+                contentScale = ContentScale.Fit
+            )
+            Spacer(Modifier.height(16.dp))
             Text(
                 "SMART COOKING",
                 style = MaterialTheme.typography.titleLarge.copy(
