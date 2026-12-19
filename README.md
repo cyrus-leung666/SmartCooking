@@ -7,11 +7,15 @@ SmartCooking 是一个**本地优先**的 Android 健康饮食应用：根据你
 **技术栈**：Kotlin · Jetpack Compose · Material 3 · Hilt · Room · DataStore · Retrofit / OkHttp
 
 <p align="center">
-  <img src="screen_splash.png" width="260" alt="启动页" />
-  <img src="screen1.png" width="260" alt="个人档案页" />
+  <img src="screen_splash.png" width="220" alt="启动页" />
+  <img src="screen1.png" width="220" alt="身体档案" />
+  <img src="screen_plan.png" width="220" alt="今日三餐" />
 </p>
-
-> 注：仓库内截图来自较早版本。
+<p align="center">
+  <img src="screen_list.png" width="220" alt="菜谱库" />
+  <img src="screen_detail.png" width="220" alt="菜谱详情" />
+  <img src="screen_calculator.png" width="220" alt="热量计算器" />
+</p>
 
 ## 目录
 
@@ -287,6 +291,10 @@ SmartCooking 采用 **BYOK（Bring Your Own Key，自带密钥）** 方式接入
 3. 点击 **Test connection** 验证配置（只发送一个极小的测试请求），看到 `Connection succeeded! Your model responded.` 后点击 **Save** 保存。
 
 保存后返回 **菜谱** 标签页下拉刷新，推荐区副标题会从 `based on your profile` 变为 `powered by your AI model`，表示当前由你的大模型生成推荐。点击 **Clear AI settings** 可随时清除密钥并恢复离线规则推荐。
+
+<p align="center">
+  <img src="screen_ai_settings.png" width="260" alt="AI Model Settings" />
+</p>
 
 ### 2. 常见服务商配置示例
 
