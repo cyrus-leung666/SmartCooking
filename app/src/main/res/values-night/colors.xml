@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Night ink window background for dark mode. -->
-    <color name="window_background">#121512</color>
+    <!-- Pure black window background. -->
+    <color name="window_background">#000000</color>
 </resources>

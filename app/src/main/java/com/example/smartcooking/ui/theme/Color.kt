@@ -30,7 +30,7 @@ val Ochre = Color(0xFF9A6B2F)           // rationed warm accent
 val Terracotta = Color(0xFFA4452F)      // errors / destructive
 
 // --- Night ink (dark) ---
-val Night = Color(0xFF121512)           // background
+val Night = Color(0xFF000000)           // app background — pure black
 val NightSurface = Color(0xFF1A1F1B)    // cards, panels, inputs
 val NightSurfaceDeep = Color(0xFF232A24)
 val NightInk = Color(0xFFEDE8DB)        // primary text
